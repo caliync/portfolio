@@ -239,131 +239,122 @@
     }
   },
   {
-    "slug": "wildwood",
-    "name": "Wildwood",
-    "repos": [
-      {
-        "repo": "caliync/wildwood-site",
-        "label": "Website"
-      },
-      {
-        "repo": "caliync/wildwood-farm",
-        "label": "Game"
-      }
-    ],
-    "og": "A cozy 3D browser game where you earn an animal's trust, plus the 3D website that opens it.",
-    "kind": "Personal project, 3D browser game and its website",
-    "summary": "A cozy 3D browser game where you earn an animal's trust instead of catching it, plus the 3D website I built for it, with a field guide, a map of the world and a button that opens the game. Farm by day, hold off wolf raids at night.",
+    "slug": "mosswork",
+    "name": "Mosswork",
+    "repos": [],
+    "og": "A sample laptop store with a live 3D configurator, a cart that holds stock, and Stripe checkout in test mode.",
+    "kind": "Personal project, e-commerce",
+    "summary": "Mosswork is a sample laptop store I built to learn how an online store fits together. You browse 12 laptops, filter and search them, configure a build in a live 3D view, keep a cart, and check out with Stripe in test mode.",
+    "detail": "The store keeps stock honest: items are held while you pay, and a payment is recorded once even if Stripe repeats its message. Everything on it is made up, and no real money is charged.",
     "stack": [
-      "Nuxt",
-      "Vue",
-      "three.js",
-      "GSAP",
-      "JavaScript"
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "PostgreSQL",
+      "Stripe",
+      "three.js"
     ],
+    "score": {
+      "value": "22",
+      "of": " tests",
+      "text": "pass, including two buyers trying to take the last item"
+    },
     "shots": [
       {
-        "src": "images/projects/site-forest.webp",
-        "alt": "A dark 3D forest clearing with a campfire, mist and tall pines",
-        "caption": "The website's opening forest scene.",
+        "src": "images/projects/mosswork-home.webp",
+        "alt": "Mosswork's home page: the headline \"Make room for deep work\" beside a 3D laptop, with sliders to rotate it and open the lid and swatches for three finishes, and its display, weight, memory and finishes underneath",
+        "caption": "The home page, with a live 3D laptop you can rotate, open and recolour.",
         "width": 1280,
-        "height": 800
+        "height": 843
       },
       {
-        "src": "images/projects/site-guide.webp",
-        "alt": "The field guide showing a 3D rusty knife with a list of weapons and its stats",
-        "caption": "The field guide, with day, dusk and night lighting.",
+        "src": "images/projects/mosswork-laptops.webp",
+        "alt": "The laptop list: \"All 12 laptops\" with search and filters for use, chip, memory and finish, a sort row, and cards showing each laptop's price, chips and finishes",
+        "caption": "All 12 laptops, with search, filters and sorting.",
         "width": 1280,
-        "height": 800
+        "height": 881
       },
       {
-        "src": "images/projects/site-world.webp",
-        "alt": "A 3D map of the game world with forests, a creek, fields and clouds",
-        "caption": "The map of six regions.",
+        "src": "images/projects/mosswork-configurator.webp",
+        "alt": "The 14 Studio's page with a 3D laptop in the Clay finish, and options for chip, memory, storage and finish, each with its price change",
+        "caption": "The configurator: chip, memory, storage and finish, saved in the address so a build can be shared.",
         "width": 1280,
-        "height": 800
+        "height": 843
       },
       {
-        "src": "images/projects/farm-title.webp",
-        "alt": "Wildwood Farm title screen over the farm, with Play, How to play and Settings buttons",
-        "caption": "The game's title screen.",
+        "src": "images/projects/mosswork-cart.webp",
+        "alt": "The cart drawer open over the product page, listing a 14 Studio with Series 10 Pro, 32 GB, 1 TB and Clay, with subtotal, delivery and a Pay with card button, and a note that Stripe is in test mode",
+        "caption": "The cart drawer, with a pay button that goes to Stripe's test mode.",
         "width": 1280,
-        "height": 800
-      },
-      {
-        "src": "images/projects/farm-play.webp",
-        "alt": "The player standing on the farm next to crop plots, with the hotbar, hearts and minimap on screen",
-        "caption": "In the game: hotbar, hearts, day clock and minimap.",
-        "width": 1280,
-        "height": 800
+        "height": 843
       }
     ],
     "mission": [
-      "In Wildwood Farm you befriend animals instead of catching them. You offer the food an animal loves and stay still while its trust fills, and friends move into your barn and leave you gifts. Around that, you grow and cook crops, fish the creek, forge better weapons, and hold the farm through wolf raids at night.",
-      "The game needed a home page that feels like the game before anyone presses Play, so I built a website for it. It tells the story, shows what's in the world, and opens the game."
+      "Mosswork is a learning project: a laptop store where you can configure your own build and see it in 3D. I made it to learn how a real online store fits together, from the catalog and the cart to stock and payments, and the pages in front of them.",
+      "The brand is made up. All products, specs, benchmarks and prices are fake, the 12 laptops come in 13 to 16 inches with three chips and three finishes, and Stripe runs in test mode, so no real money moves. Not built yet: login, admin pages, rate limiting and automatic refunds."
     ],
     "roles": [
       {
-        "title": "Gameplay systems",
-        "text": "taming, farming (rain makes crops grow twice as fast), fishing with five fish that bite at different times and weather, cooking, and forging at the Blacksmith from enemy drops."
+        "title": "Storefront",
+        "text": "built the home page, the laptop list with search, filters and sorting, and the product pages, all following a written design system with its own palette, type and motion."
       },
       {
-        "title": "Night raids",
-        "text": "programmed wolf raids that players fend off with gates, watchtowers and spike traps, with a morning report after each raid night."
+        "title": "Configurator",
+        "text": "built the chip, memory, storage and finish options with live prices. The build is saved in the page address, for example ?cpu=s10&ram=32&ssd=1tb&finish=clay, so it can be shared."
       },
       {
-        "title": "Walking buddy",
-        "text": "any barn animal can follow the player, dig up treats and warn about wolves."
+        "title": "3D laptop",
+        "text": "loaded a 3D laptop model with React Three Fiber and added the materials, finishes, screen image and lid hinge. Desktop shows a studio picture first and then swaps in the live 3D view. Phones and reduced motion keep the picture and load a spin sheet when you drag, and a simple laptop built in code is the fallback if the model fails to load."
       },
       {
-        "title": "Controls and saves",
-        "text": "playable on keyboard, mouse or touch, with progress saved in the browser."
+        "title": "Cart",
+        "text": "built a guest cart kept in a signed cookie that detects tampering, a cart drawer, quantities capped at what is in stock, and delivery that is free above a threshold."
       },
       {
-        "title": "Website rebuilt in Nuxt",
-        "text": "rebuilt the website with Nuxt 4, Vue 3 and GSAP: one component per section, prerendered to static HTML so the text shows straight away, with the 3D scenes loading right after in their own chunk."
+        "title": "Checkout and stock",
+        "text": "built checkout with Stripe in test mode. A pending order holds the stock all or nothing, so only one of two buyers can take the last item. The webhook records a payment once, even when Stripe repeats an event, ignores unpaid or wrong-amount sessions, flags a refund instead of overselling, and releases the hold when a session expires."
       },
       {
-        "title": "Website forest scene",
-        "text": "a 3D clearing with a smoking campfire, fireflies, ground mist, and a bunny and owl living there."
+        "title": "Database",
+        "text": "designed the PostgreSQL tables with Drizzle. Money is stored as whole centavos, and the seed loads 12 laptops with 263 variants and can be run again without duplicates."
       },
       {
-        "title": "Faster and sturdier 3D",
-        "text": "merged the hero's and the map's static props by material, so each frame needs about 185 draw calls instead of about 350 (hero) and 475 (map). A scene that throws is now dropped instead of freezing every 3D scene, resolution steps down when frames stay slow, and the map shows a list of regions when WebGL isn't available."
-      },
-      {
-        "title": "Field guide and map",
-        "text": "weapons, animals and structures you can rotate and zoom under day, dusk and night lighting, and a 3D map of six regions where picking one flies the camera there."
+        "title": "Testing",
+        "text": "wrote 22 backend tests for the catalog, the cart, checkout and the Stripe webhook, including two buyers at once and repeated payment events."
       }
     ],
     "arch": [
       {
-        "label": "Website",
-        "text": "Nuxt 4 and Vue 3, prerendered to static HTML; one component per section"
+        "label": "Frontend",
+        "text": "Next.js 16, React 19, TypeScript, Tailwind CSS 4"
       },
       {
         "label": "3D",
-        "text": "three.js r128 for both; the website's forest, field-guide viewer and world map are separate scenes in their own chunk, with bloom post-processing and orbit controls. Every model is built in code, so there are no model files to load"
+        "text": "three.js and React Three Fiber, with a compressed model and studio lighting"
       },
       {
-        "label": "Motion",
-        "text": "GSAP with ScrollTrigger on the website"
+        "label": "Database",
+        "text": "PostgreSQL with Drizzle ORM; money in whole centavos"
       },
       {
-        "label": "Game",
-        "text": "plain JavaScript in one index.html, no build step; progress saved in the browser's local storage"
+        "label": "Payments",
+        "text": "Stripe Checkout in test mode, with a signed webhook"
       },
       {
-        "label": "Hosting",
-        "text": "GitHub Pages; the website is built and published by GitHub Actions"
+        "label": "Checks",
+        "text": "Zod validation, and Vitest for the backend tests"
+      },
+      {
+        "label": "Runs",
+        "text": "Locally with Docker or PostgreSQL; not deployed"
       }
     ],
     "links": [
       {
-        "text": "Visit the site",
-        "href": "https://caliync.github.io/wildwood-site/"
+        "text": "View the code on GitHub",
+        "href": "https://github.com/caliync/Mosswork"
       }
-    ],
-    "score": null
+    ]
   }
 ]

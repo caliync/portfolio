@@ -36,14 +36,14 @@ describe('GhStats', () => {
   const mountStats = (repos: { repo: string; label: string }[]) => mount(GhStats, { props: { repos }, global: { stubs } })
 
   it('links a public repository and keeps the numbers the live refresh looks for', () => {
-    const w = mountStats([{ repo: 'caliync/wildwood-site', label: 'Website' }])
-    const li = w.get('li[data-gh-repo="caliync/wildwood-site"]')
-    expect(li.get('a').attributes('href')).toBe('https://github.com/caliync/wildwood-site')
+    const w = mountStats([{ repo: 'caliync/portfolio', label: 'Website code' }])
+    const li = w.get('li[data-gh-repo="caliync/portfolio"]')
+    expect(li.get('a').attributes('href')).toBe('https://github.com/caliync/portfolio')
     expect(li.get('[data-gh="commits"]').text()).toMatch(/^\d+$/)
     expect(li.get('time[data-gh="updated"]').attributes('datetime')).toMatch(/^\d{4}-\d\d-\d\dT/)
-    expect(li.get('.gh-label').text()).toBe('Website:')
+    expect(li.get('.gh-label').text()).toBe('Website code:')
     // the space after the label is easy to lose when the template is compiled; it must be there
-    expect(li.element.textContent).toMatch(/Website: \d+ commits/)
+    expect(li.element.textContent).toMatch(/Website code: \d+ commits/)
   })
 
   it('shows a private repository without a link, and says so', () => {

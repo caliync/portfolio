@@ -522,7 +522,6 @@ img { -webkit-user-drag: none; }
   .art-cover { object-position: 50% 30%; }
 }
 .kind .emp { display: inline-block; margin-right: var(--space-2); padding: 1px var(--space-2); border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--chip, transparent); font-size: .82em; font-weight: 700; letter-spacing: .02em; font-style: normal; color: var(--accent-text); vertical-align: 1px; }
-.art-cover[src*="covers/wildwood"] { object-position: 50% 88%; }
 
 /* The phone menu scrolls sideways; fading its edges shows there is more */
 @media (max-width: 760px) {
@@ -664,3 +663,6 @@ mark.fill { background: #FFF1B8; color: #2A1214; padding: 0 var(--space-1); bord
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .bar nav a:hover, :root:not([data-theme="dark"]) .bar nav a[aria-current="true"] { border-bottom-color: var(--accent-text); }
 }
+
+/* Long unbroken text, such as a web address with options in it, wraps instead of widening the page */
+.roles li, .rows dd, .prose p { overflow-wrap: anywhere; }

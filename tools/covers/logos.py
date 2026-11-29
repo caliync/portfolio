@@ -29,25 +29,7 @@ def tile_trip():
             '<circle cx="94" cy="30" r="10" fill="#F2A516"/><circle cx="94" cy="30" r="4" fill="#FFFFFF"/>')
     return defs, base + body
 
-def tile_farm():
-    defs, base = _tile_base("tf", "#CF2440", "#6E0F1E")
-    body = ('<polygon points="26,92 26,60 36,44 60,31 84,44 94,60 94,92" fill="#F7EEDC"/>'
-            '<rect x="46" y="64" width="28" height="28" fill="#A5152A"/><path d="M46 64 L74 92 M74 64 L46 92" stroke="#F7EEDC" stroke-width="3"/>'
-            '<rect x="46" y="64" width="28" height="28" fill="none" stroke="#F7EEDC" stroke-width="3"/>'
-            '<rect x="53" y="43" width="14" height="9" rx="1.5" fill="#A5152A"/>'
-            '<path d="M91 22 A9 9 0 1 0 98 35 A7 7 0 1 1 91 22 Z" fill="#F5C518"/>')
-    return defs, base + body
-
-def tile_site():
-    defs, base = _tile_base("ts", "#1F5C86", "#0A1C30")
-    body = ('<polygon points="60,76 96,91 60,106 24,91" fill="#5FB37A"/><polygon points="24,91 60,106 60,113 24,98" fill="#2A5A3C"/><polygon points="96,91 60,106 60,113 96,98" fill="#1B3F29"/>'
-            '<rect x="57" y="72" width="6" height="9" fill="#4B2E1C"/>'
-            '<polygon points="42,76 78,76 60,50" fill="#F7EEDC"/><polygon points="46,62 74,62 60,36" fill="#F7EEDC"/><polygon points="51,49 69,49 60,24" fill="#F7EEDC"/>'
-            '<polygon points="60,24 69,49 60,49" fill="#D9CDB6"/><polygon points="60,36 74,62 60,62" fill="#D9CDB6"/><polygon points="60,50 78,76 60,76" fill="#D9CDB6"/>'
-            '<circle cx="94" cy="28" r="6.5" fill="#F5C518"/>')
-    return defs, base + body
-
-TILES = {"baylo": tile_baylo, "lakbaywise": tile_trip, "wildwood-farm": tile_farm, "wildwood-site": tile_site}
+TILES = {"baylo": tile_baylo, "lakbaywise": tile_trip}
 
 def logo_svg(slug, baylo_href="baylo-mark.png"):
     defs, body = TILES[slug]()
@@ -129,78 +111,4 @@ def trip():
     )
     return _wrap(inner, defs, "The LakbayWise logo above a map with a dotted route")
 
-# ---------------------------------------------------------------- Wildwood Site: a forest island at night
-def _pine(x, y, s=1.0):
-    def p(pts, fill): return f'<polygon points="{" ".join(f"{x + px * s:.1f},{y + py * s:.1f}" for px, py in pts)}" fill="{fill}"/>'
-    return (f'<rect x="{x - 2.5 * s:.1f}" y="{y - 4 * s:.1f}" width="{5 * s:.1f}" height="{8 * s:.1f}" fill="#3B2418"/>'
-            + p([(-15, -2), (15, -2), (0, -27)], "#1D5636") + p([(-12, -15), (12, -15), (0, -38)], "#236640") + p([(-9, -28), (9, -28), (0, -50)], "#2C7748")
-            + p([(0, -27), (15, -2), (6, -2)], "#10351F") + p([(0, -38), (12, -15), (5, -15)], "#133B24"))
-
-def wildwood_site():
-    defs = ('<linearGradient id="bg-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1322"/><stop offset=".55" stop-color="#10253A"/><stop offset="1" stop-color="#0E1A14"/></linearGradient>'
-            '<linearGradient id="gr-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A7A4C"/><stop offset="1" stop-color="#1F4F33"/></linearGradient>'
-            '<clipPath id="cp-s"><polygon points="200,160 340,230 200,300 60,230"/></clipPath>'
-            '<radialGradient id="fire-s"><stop offset="0" stop-color="#FFB547" stop-opacity=".75"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>'
-            f'<radialGradient id="moon-s"><stop offset="0" stop-color="{CREAM}" stop-opacity=".35"/><stop offset="1" stop-color="{CREAM}" stop-opacity="0"/></radialGradient>')
-    trees = "".join(_pine(x, y, s) for x, y, s in sorted([(184, 188, 0.9), (214, 204, 1.0), (246, 220, 1.05), (270, 238, .95), (140, 236, 1.0), (116, 224, .85), (170, 258, 1.05), (236, 284, 1.1), (96, 232, .7), (206, 222, .8)], key=lambda t: t[1]))
-    flies = "".join(f'<circle class="a-twinkle" style="--d:{i * 0.5:.1f}s" cx="{x}" cy="{y}" r="2.2" fill="{GOLD}"/>' for i, (x, y) in enumerate([(150, 180), (262, 196), (110, 256), (300, 246), (190, 150), (228, 168), (84, 210)]))
-    inner = (
-        '<rect width="400" height="440" fill="url(#bg-s)"/>'
-        '<circle cx="338" cy="70" r="64" fill="url(#moon-s)"/>'
-        f'<circle cx="338" cy="70" r="20" fill="{CREAM}"/>'
-        + _stars([(40, 58, 1.6), (90, 100, 1.2), (150, 48, 1.4), (240, 90, 1.2), (370, 150, 1.3), (30, 170, 1.2), (210, 36, 1.5), (280, 52, 1.1)])
-        + '<g class="a-cloud"><ellipse cx="90" cy="130" rx="46" ry="10" fill="#fff" opacity=".10"/><ellipse cx="116" cy="122" rx="30" ry="9" fill="#fff" opacity=".10"/></g>'
-        + '<g class="a-cloud" style="--d:-5s"><ellipse cx="300" cy="150" rx="40" ry="9" fill="#fff" opacity=".08"/></g>'
-        # island
-        + '<g transform="translate(0 52)"><ellipse cx="200" cy="338" rx="150" ry="22" fill="#000" opacity=".4"/>'
-          '<polygon points="60,230 200,300 200,338 60,268" fill="#4B2E1C"/><polygon points="340,230 200,300 200,338 340,268" fill="#33200F"/>'
-          '<polygon points="200,160 340,230 200,300 60,230" fill="url(#gr-s)"/>'
-          '<g clip-path="url(#cp-s)"><path d="M118 186 Q175 214 200 232 T282 276" fill="none" stroke="#3E86B8" stroke-width="15"/>'
-          '<path d="M118 186 Q175 214 200 232 T282 276" fill="none" stroke="#8CC6EC" stroke-width="3" opacity=".6"/></g>'
-        + trees
-        # campfire
-        + '<circle class="a-flicker" cx="214" cy="270" r="40" fill="url(#fire-s)"/>'
-          '<rect x="204" y="270" width="22" height="5" rx="2" fill="#3B2418" transform="rotate(-14 215 272)"/><rect x="204" y="270" width="22" height="5" rx="2" fill="#4B2E1C" transform="rotate(14 215 272)"/>'
-          f'<path class="a-flicker" d="M214 246 C 224 256 226 266 214 272 C 202 266 204 256 214 246 Z" fill="#FF9A2E"/><path class="a-flicker" d="M214 256 C 219 261 220 267 214 271 C 208 267 209 261 214 256 Z" fill="{GOLD}"/>'
-        + flies
-        + '<ellipse cx="200" cy="310" rx="130" ry="10" fill="#fff" opacity=".06"/></g>'
-        + card("wildwood-site", 125, 78, 1.25, BAYLO)
-    )
-    return _wrap(inner, defs, "The Wildwood Site logo floating above a forest island at night")
-
-# ---------------------------------------------------------------- Wildwood Farm: a farm at dusk
-def wildwood_farm():
-    defs = ('<linearGradient id="bg-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24102E"/><stop offset=".45" stop-color="#7A2A45"/><stop offset=".72" stop-color="#E0764F"/><stop offset="1" stop-color="#F0A25A"/></linearGradient>'
-            '<radialGradient id="sun-f"><stop offset="0" stop-color="#FFE29A" stop-opacity=".9"/><stop offset="1" stop-color="#FFB05A" stop-opacity="0"/></radialGradient>'
-            f'<radialGradient id="eye-f"><stop offset="0" stop-color="{GOLD}" stop-opacity=".9"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>')
-    rows = ""
-    for j, y in enumerate([368, 394, 420]):
-        rows += f'<rect x="30" y="{y}" width="340" height="16" rx="4" fill="#3E2216"/>'
-        for i in range(14):
-            x = 46 + i * 24
-            rows += f'<path d="M{x} {y + 6} q -5 -9 -2 -13 q 3 4 2 13 q 5 -10 9 -12 q -1 6 -7 12 Z" fill="#6FA85A"/>'
-    fence = "".join(f'<rect x="{x}" y="296" width="4" height="26" fill="#2A1418"/>' for x in range(176, 262, 17)) + '<rect x="174" y="302" width="92" height="3" fill="#2A1418"/><rect x="174" y="312" width="92" height="3" fill="#2A1418"/>'
-    inner = (
-        '<rect width="400" height="440" fill="url(#bg-f)"/>'
-        + _stars([(50, 50, 1.6), (110, 90, 1.2), (170, 40, 1.4), (240, 70, 1.3), (30, 140, 1.2), (370, 40, 1.3), (350, 150, 1.2)])
-        + f'<path d="M334 66 A26 26 0 1 0 346 108 A20 20 0 1 1 334 66 Z" fill="{CREAM}"/>'
-        + '<g transform="translate(0 30)">'
-        + '<circle cx="118" cy="292" r="86" fill="url(#sun-f)"/><circle cx="118" cy="292" r="46" fill="#FFD27A"/>'
-        + '<path d="M0 300 Q 90 262 200 292 T 400 282 V440 H0 Z" fill="#46182B"/>'
-        # barn
-        + '<g><rect x="70" y="262" width="86" height="58" fill="#A5152A"/><polygon points="60,266 113,230 166,266" fill="#5E0F1B"/>'
-          f'<rect x="97" y="288" width="32" height="32" fill="#7A0F1E"/><path d="M97 288 L129 320 M129 288 L97 320" stroke="{CREAM}" stroke-width="2.4"/>'
-          f'<rect x="97" y="288" width="32" height="32" fill="none" stroke="{CREAM}" stroke-width="2.4"/>'
-          f'<rect x="104" y="250" width="18" height="12" fill="#2A0A10"/><rect x="104" y="250" width="18" height="12" fill="none" stroke="{CREAM}" stroke-width="1.8"/></g>'
-        + fence
-        + '<path d="M0 346 Q 120 318 230 342 T 400 328 V440 H0 Z" fill="#240F18"/>'
-        + rows
-        # wolf, watching from the hill
-        + '<g fill="#100508"><path d="M268 306 Q 270 274 292 266 L 300 252 L 306 266 L 314 252 L 318 268 Q 344 274 352 300 L 352 322 L 334 322 L 332 304 L 296 304 L 294 322 L 276 322 Z"/>'
-          '<path d="M268 280 L 252 290 L 266 294 Z"/><path d="M350 304 q 26 -2 26 -26" fill="none" stroke="#100508" stroke-width="9" stroke-linecap="round"/></g>'
-        + '<g class="a-eyes"><circle cx="276" cy="283" r="9" fill="url(#eye-f)"/><circle cx="276" cy="283" r="2.6" fill="#FFE29A"/><circle cx="288" cy="281" r="9" fill="url(#eye-f)"/><circle cx="288" cy="281" r="2.6" fill="#FFE29A"/></g>'
-        + '</g>' + card("wildwood-farm", 125, 92, 1.25, BAYLO)
-    )
-    return _wrap(inner, defs, "A farm at dusk: a red barn, crops, the moon rising and a wolf watching from the hill")
-
-ART = {"baylo": baylo, "lakbaywise": trip, "wildwood-site": wildwood_site, "wildwood-farm": wildwood_farm}
+ART = {"baylo": baylo, "lakbaywise": trip}

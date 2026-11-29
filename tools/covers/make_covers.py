@@ -12,7 +12,7 @@ OUT = os.path.join(HERE, "out")   # scratch folder, not committed
 os.makedirs(OUT, exist_ok=True)
 
 def uri(path):
-    ext = path.rsplit(".", 1)[1].replace("jpg", "jpeg")
+    ext = path.rsplit(".", 1)[1].replace("jpg", "jpeg").replace("svg", "svg+xml")
     return f"data:image/{ext};base64," + base64.b64encode(open(path, "rb").read()).decode()
 
 def tile_uri(slug):
@@ -22,14 +22,34 @@ P = [
     dict(slug="lakbaywise", logo="assets/logos/lakbaywise.png", bg="images/projects/lakbaywise-home.webp", floor="images/projects/lakbaywise-plan.webp",
          fonts="family=Plus+Jakarta+Sans:wght@600;700;800",
          title="LakbayWise", sub="AI-powered trip itineraries, starting in Calamba, Laguna"),
-    dict(slug="wildwood-site", cover="wildwood", hero="images/projects/farm-title.webp", bg="images/projects/site-forest.webp", floor="images/projects/site-world.webp",
-         fonts="family=Marcellus&family=Barlow+Condensed:wght@600;700",
-         wash="linear-gradient(180deg, rgba(10,22,20,.55) 0%, rgba(10,22,20,.35) 50%, rgba(6,12,11,.80) 100%)",
-         word='<span style="font-family:Marcellus;color:#EFE6D2;letter-spacing:.14em">WILDWOOD</span>',
-         wsize=100, glow="rgba(0,0,0,.0)", sub_font="Barlow Condensed", sub_color="#E9C46A",
-         sub="A cozy 3D farming and survival game<br>and the website that opens it<br>Six regions, one creek",
-         floor_tint="rgba(0,0,0,.15)", base="#060C0B", dark=True),
+    dict(slug="mosswork", moss=True, laptop="tools/covers/in/mosswork-laptop.webp", contours="tools/covers/in/mosswork-contours.svg",
+         fonts="family=Inter+Tight:wght@400;800&family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@500",
+         label="A SAMPLE LAPTOP STORE", sub='A laptop store with a <i>live 3D</i> configurator'),
 ]
+
+TPL_MOSS = """<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?{fonts}&display=block" rel="stylesheet">
+<style>
+html,body{{margin:0;width:991px;height:1300px;overflow:hidden;background:#121417}}
+.glow{{position:absolute;inset:0;background:radial-gradient(62% 40% at 58% 66%,rgba(234,99,45,.42),rgba(234,99,45,0) 70%)}}
+.contours{{position:absolute;inset:0;background:url({contours}) center/cover;opacity:.16}}
+.label{{position:absolute;top:84px;left:64px;font:500 22px/1 "IBM Plex Mono";letter-spacing:.14em;color:#b9b8b4}}
+.label:before{{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#ea632d;margin-right:14px}}
+.word{{position:absolute;top:130px;left:58px;font:800 168px/1 "Inter Tight";letter-spacing:-.045em;color:#fff}}
+.word span{{color:#ea632d}}
+.sub{{position:absolute;top:340px;left:64px;right:64px;font:400 40px/1.25 "Inter Tight";color:#d4d3cf;letter-spacing:-.01em}}
+.sub i{{font:italic 400 48px/1 "Instrument Serif";color:#ea632d;letter-spacing:0}}
+.laptop{{position:absolute;left:-150px;bottom:40px;width:1290px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55))}}
+.chips{{position:absolute;left:64px;bottom:64px;display:flex;gap:12px;font:500 19px/1 "IBM Plex Mono";letter-spacing:.08em;color:#d4d3cf}}
+.chips b{{font-weight:500;padding:11px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(18,20,23,.55)}}
+</style></head><body>
+<div class="contours"></div><div class="glow"></div>
+<div class="label">{label}</div>
+<div class="word">Mosswork<span>.</span></div>
+<div class="sub">{sub}</div>
+<img class="laptop" src="{laptop}">
+<div class="chips"><b>NEXT.JS</b><b>POSTGRESQL</b><b>STRIPE</b></div>
+</body></html>"""
 
 TPL = """<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=block" rel="stylesheet">
@@ -95,6 +115,12 @@ html,body{{margin:0;width:991px;height:1300px;overflow:hidden;background:#EAF2FC
 </body></html>"""
 
 for p in P:
+    if p.get("moss"):
+        base = os.path.dirname(os.path.dirname(HERE))
+        html = TPL_MOSS.format(fonts=p["fonts"], laptop=uri(os.path.join(base, p["laptop"])),
+                               contours=uri(os.path.join(base, p["contours"])), label=p["label"], sub=p["sub"])
+        open(os.path.join(OUT, p["slug"] + ".html"), "w").write(html)
+        continue
     if p.get("logo"):
         html = TPL_LOGO.format(fonts=p["fonts"], bg=uri(os.path.join(ROOT, p["bg"])), floor=uri(os.path.join(ROOT, p["floor"])),
                                logo=uri(os.path.join(ROOT, p["logo"])), title=p["title"], sub=p["sub"])

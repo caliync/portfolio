@@ -42,7 +42,9 @@
     "JDA": "discord",
     "DiscordSRV": "discord",
     "Leaflet": null,
-    "Canva": null
+    "Canva": null,
+    "Next.js": "nextdotjs",
+    "Stripe": "stripe"
   },
   "arsenal": [
     {
@@ -58,6 +60,7 @@
       "group": "Frontend",
       "items": [
         "React",
+        "Next.js",
         "Vue",
         "Nuxt",
         "Tailwind",
@@ -72,7 +75,8 @@
         "Node.js",
         "Firebase",
         "PostgreSQL",
-        "SQLite"
+        "SQLite",
+        "Stripe"
       ]
     },
     {
