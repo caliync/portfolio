@@ -1,27 +1,32 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
-import Cs from '~/components/Cs.vue'
-import GhStats from '~/components/GhStats.vue'
-import ProjectCard from '~/components/ProjectCard.vue'
-import { ghDate, ghStats, projects } from '~/utils/content'
+// The components, rendered to HTML with Astro's container API, the same way the build renders them.
+import { experimental_AstroContainer as AstroContainer } from 'astro/container'
+import { beforeAll, describe, expect, it } from 'vitest'
+import Cs from '../../src/components/Cs.astro'
+import GhStats from '../../src/components/GhStats.astro'
+import ProjectCard from '../../src/components/ProjectCard.astro'
+import { ghDate, ghStats, projects, url } from '../../src/lib/content'
 
-// The brand-icon component needs Nuxt's router; the tests only care that it's there.
-const stubs = { Ico: { template: '<svg class="ico" />' }, TagList: true, ScoreLine: true, GhStats: true }
+let container: AstroContainer
+beforeAll(async () => { container = await AstroContainer.create() })
+
+/** Renders a component and returns it as a DOM fragment to query. */
+async function render(component: Parameters<AstroContainer['renderToString']>[0], props: Record<string, unknown>) {
+  const t = document.createElement('template')
+  t.innerHTML = await container.renderToString(component, { props })
+  return t.content
+}
 
 describe('Cs (case-study text)', () => {
-  // Cs has several root nodes, so mount it inside a paragraph like the pages do.
-  const inParagraph = (text: string) => mount({ components: { Cs }, props: ['text'], template: '<p><Cs :text="text" /></p>' }, { props: { text } })
-
-  it('shows plain text as plain text', () => {
-    const w = inParagraph('Nine route modules.')
-    expect(w.element.textContent).toBe('Nine route modules.')
-    expect(w.find('mark').exists()).toBe(false)
+  it('shows plain text as plain text', async () => {
+    const f = await render(Cs, { text: 'Nine route modules.' })
+    expect(f.textContent).toBe('Nine route modules.')
+    expect(f.querySelector('mark')).toBeNull()
   })
 
-  it('shows an unfilled ?{blank} as a highlighted note, keeping the spaces around it', () => {
-    const w = inParagraph('Rated ?{where does 4.89 come from?} by users.')
-    expect(w.find('mark.fill').text()).toBe('where does 4.89 come from?')
-    expect(w.element.textContent).toBe('Rated where does 4.89 come from? by users.')
+  it('shows an unfilled ?{blank} as a highlighted note, keeping the spaces around it', async () => {
+    const f = await render(Cs, { text: 'Rated ?{where does 4.89 come from?} by users.' })
+    expect(f.querySelector('mark.fill')!.textContent).toBe('where does 4.89 come from?')
+    expect(f.textContent).toBe('Rated where does 4.89 come from? by users.')
   })
 })
 
@@ -33,47 +38,47 @@ describe('ghDate', () => {
 })
 
 describe('GhStats', () => {
-  const mountStats = (repos: { repo: string; label: string }[]) => mount(GhStats, { props: { repos }, global: { stubs } })
+  const renderStats = (repos: { repo: string; label: string }[]) => render(GhStats, { repos })
 
-  it('links a public repository and keeps the numbers the live refresh looks for', () => {
-    const w = mountStats([{ repo: 'caliync/portfolio', label: 'Website code' }])
-    const li = w.get('li[data-gh-repo="caliync/portfolio"]')
-    expect(li.get('a').attributes('href')).toBe('https://github.com/caliync/portfolio')
-    expect(li.get('[data-gh="commits"]').text()).toMatch(/^\d+$/)
-    expect(li.get('time[data-gh="updated"]').attributes('datetime')).toMatch(/^\d{4}-\d\d-\d\dT/)
-    expect(li.get('.gh-label').text()).toBe('Website code:')
-    // the space after the label is easy to lose when the template is compiled; it must be there
-    expect(li.element.textContent).toMatch(/Website code: \d+ commits/)
+  it('links a public repository and keeps the numbers the live refresh looks for', async () => {
+    const li = (await renderStats([{ repo: 'caliync/portfolio', label: 'Website code' }])).querySelector('li[data-gh-repo="caliync/portfolio"]')!
+    expect(li.querySelector('a')!.getAttribute('href')).toBe('https://github.com/caliync/portfolio')
+    expect(li.querySelector('[data-gh="commits"]')!.textContent).toMatch(/^\d+$/)
+    expect(li.querySelector('time[data-gh="updated"]')!.getAttribute('datetime')).toMatch(/^\d{4}-\d\d-\d\dT/)
+    expect(li.querySelector('.gh-label')!.textContent).toBe('Website code:')
+    // the space after the label is easy to lose in a template; it must be there
+    expect(li.textContent).toMatch(/Website code: \d+ commits/)
   })
 
-  it('shows a private repository without a link, and says so', () => {
+  it('shows a private repository without a link, and says so', async () => {
     // None of the portfolio's repos is private now, so add one just for this test.
     ghStats['caliync/private-example'] = { commits: 12, private: true, pushed_at: '2026-11-14T03:03:23Z', url: null }
-    const w = mountStats([{ repo: 'caliync/private-example', label: '' }])
-    expect(w.find('a').exists()).toBe(false)
-    expect(w.find('li[data-gh-repo]').exists()).toBe(false)   // the live refresh must never try a private repo
-    expect(w.text()).toContain('private repository')
+    const f = await renderStats([{ repo: 'caliync/private-example', label: '' }])
+    expect(f.querySelector('a')).toBeNull()
+    expect(f.querySelector('li[data-gh-repo]')).toBeNull() // the live refresh must never try a private repo
+    expect(f.textContent).toContain('private repository')
   })
 
-  it('shows nothing for a repository it has no numbers for', () => {
-    expect(mountStats([{ repo: 'caliync/unknown', label: '' }]).find('ul').exists()).toBe(false)
+  it('shows nothing for a repository it has no numbers for', async () => {
+    expect((await renderStats([{ repo: 'caliync/unknown', label: '' }])).querySelector('ul')).toBeNull()
   })
 })
 
 describe('ProjectCard', () => {
   const baylo = projects.find((p) => p.slug === 'baylo')!
-  const w = mount(ProjectCard, { props: { p: baylo }, global: { stubs } })
 
-  it('links the project page', () => {
-    expect(w.get('h3 a').attributes('href')).toBe('projects/baylo.html')
-    expect(w.get('.card-links').text()).toContain('How I built it')
+  it('links the project page', async () => {
+    const f = await render(ProjectCard, { p: baylo })
+    expect(f.querySelector('h3 a')!.getAttribute('href')).toBe(url('projects/baylo.html'))
+    expect(f.querySelector('.card-links')!.textContent).toContain('How I built it')
   })
 
-  it('shows the cover as a plain image, with no button over it', () => {
-    const img = w.get('.card-img img')
-    expect(img.attributes('src')).toBe('images/covers/baylo.webp')
-    expect(img.attributes('alt')).toBe('Baylo cover')
-    expect(w.find('.card-img button').exists()).toBe(false)
-    expect(w.text()).not.toContain('See the real screens')
+  it('shows the cover as a plain image, with no button over it', async () => {
+    const f = await render(ProjectCard, { p: baylo })
+    const img = f.querySelector('.card-img img')!
+    expect(img.getAttribute('src')).toBe(url('images/covers/baylo.webp'))
+    expect(img.getAttribute('alt')).toBe('Baylo cover')
+    expect(f.querySelector('.card-img button')).toBeNull()
+    expect(f.textContent).not.toContain('See the real screens')
   })
 })

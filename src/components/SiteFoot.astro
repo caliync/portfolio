@@ -1,0 +1,13 @@
+---
+import { site, url } from '../lib/content'
+import ContactIcons from './ContactIcons.astro'
+import GhStats from './GhStats.astro'
+---
+<footer class="foot">
+  <div class="foot-in">
+    <p>© 2026 {site.fullName}</p>
+    <GhStats repos={[{ repo: site.siteRepo, label: "This site's code" }]} cls="gh gh-foot" />
+    <p><a href={url('how-its-built.html')}>How this site is built</a></p>
+    <ContactIcons />
+  </div>
+</footer>

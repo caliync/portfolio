@@ -1,0 +1,19 @@
+---
+// One icon: either a hand-drawn one from src/data/site.json, or a brand icon from the shared sprite.
+import { site, url } from '../lib/content'
+import { spriteVersion } from '../lib/icons'
+
+interface Props { name: string }
+const { name } = Astro.props
+const svg = site.customIcons[name]
+let custom: { attrs: Record<string, string>; inner: string } | null = null
+if (svg) {
+  const m = svg.match(/^<svg([^>]*)>([\s\S]*)<\/svg>$/)!
+  const attrs: Record<string, string> = {}
+  for (const [, k, v] of m[1]!.matchAll(/([\w:-]+)="([^"]*)"/g)) attrs[k!] = v!
+  custom = { attrs, inner: m[2]! }
+}
+---
+{custom
+  ? <svg {...custom.attrs} set:html={custom.inner} />
+  : <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href={`${url('assets/icons.svg')}?v=${spriteVersion}#si-${name}`} /></svg>}

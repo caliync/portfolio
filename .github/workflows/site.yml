@@ -1,6 +1,6 @@
 name: Build, test and deploy
 
-# Every push and pull request: generate the static site with Nuxt, type-check it, and test it in a
+# Every push and pull request: build the static site with Astro, type-check it, and test it in a
 # real browser. Pushes to main then publish that same build to GitHub Pages.
 # (cali/portfolio is the branch's old name; it is accepted too until the rename is done.)
 on:
@@ -26,11 +26,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Type-check
-        run: npm run typecheck
+        run: npm run check
       - name: Unit and component tests
         run: npm run test:unit
-      - name: Generate the site
-        run: npm run generate
+      - name: Build the site
+        run: npm run build
       - name: Install the test browser
         run: npx playwright install --with-deps chromium
       - name: Test pages, screen sizes, accessibility and links
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/cali/portfolio')
         with:
-          path: .output/public
+          path: dist
 
   deploy:
     needs: build
