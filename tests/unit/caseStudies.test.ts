@@ -1,7 +1,6 @@
-import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
-// @ts-expect-error plain JavaScript module, used by the build
-import { parseCaseStudy, readCaseStudies } from '../../scripts/case-studies.mjs'
+import { parseCaseStudy } from '../../src/lib/caseStudies'
+import { caseStudies } from '../../src/lib/content'
 
 const SAMPLE = `---
 diagram: demo
@@ -75,13 +74,17 @@ describe('parseCaseStudy', () => {
     expect(() => parseCaseStudy(SAMPLE.replace('- `/api/users`: Profiles.', '- /api/users - Profiles.'), 'baylo.md')).toThrow(/API line/)
   })
 
+  it('reads files saved with Windows line endings', () => {
+    expect(parseCaseStudy(SAMPLE.replace(/\n/g, '\r\n'), 'baylo.md')).toEqual(parseCaseStudy(SAMPLE, 'baylo.md'))
+  })
+
   it('stops when the header is missing', () => {
     expect(() => parseCaseStudy('## The API\n', 'baylo.md')).toThrow(/missing the --- header/)
   })
 })
 
 describe('the real case studies', () => {
-  const all = readCaseStudies(pathToFileURL(`${process.cwd()}/content/case-studies/`))
+  const all = caseStudies
 
   it('are there for Baylo and LakbayWise', () => {
     expect(Object.keys(all).sort()).toEqual(['baylo', 'lakbaywise'])

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { startCopyGuard } from '~/lib/copyGuard'
-import { startGithubStats } from '~/lib/githubStats'
-import { startImageViewer } from '~/lib/imageViewer'
-import { startTheme } from '~/lib/theme'
+import { startCopyGuard } from '../../src/scripts/copyGuard'
+import { startGithubStats } from '../../src/scripts/githubStats'
+import { startImageViewer } from '../../src/scripts/imageViewer'
+import { startTheme } from '../../src/scripts/theme'
 
 let stop: (() => void) | undefined
 beforeEach(() => { document.body.innerHTML = ''; localStorage.clear(); delete document.documentElement.dataset.theme })
@@ -80,7 +80,7 @@ describe('copy guard', () => {
     document.body.innerHTML = '<p id="prose">My prose</p><dl class="copy-ok"><dd id="mail">me@example.com</dd></dl>'
     stop = startCopyGuard()
   })
-  const fire = (target: Element, type: string) => { const e = new Event(type, { bubbles: true, cancelable: true }); target.dispatchEvent(e); return e }
+  const fire = (target: EventTarget, type: string) => { const e = new Event(type, { bubbles: true, cancelable: true }); target.dispatchEvent(e); return e }
 
   it('blocks right-click and drag on the page, but not on contact details', () => {
     expect(fire(document.getElementById('prose')!, 'contextmenu').defaultPrevented).toBe(true)

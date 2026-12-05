@@ -1,0 +1,59 @@
+---
+// The engineering sections of a project page: numbers, architecture diagram, decisions, API, data.
+// A project without a case study shows only its plain architecture list.
+import { diagram, type CaseStudy, type Labelled } from '../lib/content'
+import Cs from './Cs.astro'
+import Rows from './Rows.astro'
+
+interface Props { c: CaseStudy | undefined; arch: Labelled[] }
+const { c, arch } = Astro.props
+const wide = c && diagram(c.diagram, 'wide')
+const tall = c && diagram(c.diagram, 'tall')
+---
+{!c ? (
+  <section class="box" aria-labelledby="arch-h">
+    <h2 id="arch-h">The architecture</h2>
+    <Rows rows={arch} />
+  </section>
+) : (
+  <>
+    <section class="box" aria-labelledby="nums-h">
+      <h2 id="nums-h">In numbers</h2>
+      <ul class="numbers">{c.numbers.map((n) => <li><strong><Cs text={n.value} /></strong><span><Cs text={n.text} /></span></li>)}</ul>
+    </section>
+
+    <section class="box" aria-labelledby="arch-h">
+      <h2 id="arch-h">How it's built</h2>
+      <figure class="diagram" role="img" aria-label={c.diagram_alt}>
+        <svg class="dg dg-wide" aria-hidden="true" focusable="false" viewBox={wide!.viewBox} xmlns="http://www.w3.org/2000/svg" set:html={wide!.inner} />
+        <svg class="dg dg-tall" aria-hidden="true" focusable="false" viewBox={tall!.viewBox} xmlns="http://www.w3.org/2000/svg" set:html={tall!.inner} />
+      </figure>
+      <Rows rows={arch} />
+    </section>
+
+    <section class="box" aria-labelledby="dec-h">
+      <h2 id="dec-h">Key decisions</h2>
+      <ol class="decisions">{c.decisions.map((d) => <li><h3><Cs text={d.title} /></h3><p><Cs text={d.text} /></p></li>)}</ol>
+    </section>
+
+    <section class="box" aria-labelledby="api-h">
+      <h2 id="api-h">The API</h2>
+      <p class="prose"><Cs text={c.api_note} /></p>
+      <Rows rows={c.api.map((a) => ({ label: a.route, text: a.text }))} cls="rows rows-api" code />
+    </section>
+
+    {c.data.length > 0 && (
+      <section class="box" aria-labelledby="data-h">
+        <h2 id="data-h">The data</h2>
+        <Rows rows={c.data} />
+      </section>
+    )}
+
+    {c.lessons && (
+      <section class="box" aria-labelledby="next-h">
+        <h2 id="next-h">What I'd change</h2>
+        <div class="prose"><p><Cs text={c.lessons} /></p></div>
+      </section>
+    )}
+  </>
+)}

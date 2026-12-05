@@ -1,0 +1,16 @@
+---
+// The top bar on the inner pages: the logo, a way back, and the page's own links.
+import { site, url } from '../lib/content'
+import Ico from './Ico.astro'
+import ThemeButton from './ThemeButton.astro'
+
+interface Props { label: string; back: { text: string; href: string }; links: { text: string; href: string }[] }
+const { label, back, links } = Astro.props
+---
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href={url('index.html')} aria-label={`${site.name}, home`}><img src={url('assets/logo.svg')} alt="CY" width="44" height="44"></a>
+    <nav aria-label={label}><a href={back.href}><Ico name="back" /> {back.text}</a>{links.map((l) => <a href={l.href}>{l.text} <Ico name="out" /></a>)}</nav>
+    <ThemeButton />
+  </div>
+</header>

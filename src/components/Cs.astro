@@ -1,0 +1,10 @@
+---
+// Case-study text. An unfilled ?{blank} shows as a highlighted note; a production build stops
+// while any remain (src/lib/content.ts), so they only ever appear in `npm run dev`.
+interface Props { text: string }
+const parts = Astro.props.text.split(/(\?\{.*?\})/).filter(Boolean).map((s) => {
+  const m = s.match(/^\?\{(.*)\}$/)
+  return m ? { blank: true, text: m[1]! } : { blank: false, text: s }
+})
+---
+{parts.map((s) => (s.blank ? <mark class="fill">{s.text}</mark> : s.text))}

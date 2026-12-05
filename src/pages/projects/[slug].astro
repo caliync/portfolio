@@ -1,0 +1,70 @@
+---
+// A "How I built it" page, at projects/<slug>.html.
+import Base from '../../layouts/Base.astro'
+import CaseStudy from '../../components/CaseStudy.astro'
+import GhStats from '../../components/GhStats.astro'
+import ScoreLine from '../../components/ScoreLine.astro'
+import SiteFoot from '../../components/SiteFoot.astro'
+import SubBar from '../../components/SubBar.astro'
+import TagList from '../../components/TagList.astro'
+import { caseStudies, projects, site, url } from '../../lib/content'
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug } }))
+}
+
+const { slug } = Astro.params
+const i = projects.findIndex((p) => p.slug === slug)
+const p = projects[i]!
+const next = projects[(i + 1) % projects.length]!
+const team = p.slug === 'baylo' // the capstone was a team of four; Casey built the web side
+
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork',
+  name: p.name, description: p.summary,
+  url: `${site.url}projects/${p.slug}.html`, image: `${site.url}images/og/${p.slug}.jpg`,
+  keywords: p.stack.join(', '),
+  [team ? 'contributor' : 'creator']: { '@id': `${site.url}#casey`, '@type': 'Person', name: site.fullName },
+}
+---
+<Base path={`projects/${p.slug}.html`} title={`${p.name} · ${site.name}`} description={p.og} image={`images/og/${p.slug}.jpg`} imageAlt={`${p.name}: ${p.og}`} bg="flat" ld={ld}>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-still" aria-hidden="true"></div>
+  <SubBar label="Project" back={{ text: 'Back to projects', href: url('index.html#projects') }} links={p.links} />
+
+  <main id="main" class="col">
+    <header class="box box-head">
+      <p class="kind">{p.kind}</p>
+      <h1 class="page-title">{p.name}</h1>
+      <p class="lede">{p.summary}</p>
+      <ScoreLine score={p.score} />
+      <TagList names={p.stack} />
+      <GhStats repos={p.repos} />
+    </header>
+
+    <section class="box" aria-labelledby="design-h">
+      <h2 id="design-h">The design</h2>
+      <div class="shots">
+        {p.shots.map((s) => <figure class="shot"><img src={url(s.src)} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true"><figcaption>{s.caption}</figcaption></figure>)}
+      </div>
+    </section>
+
+    <section class="box" aria-labelledby="mission-h">
+      <h2 id="mission-h">The mission</h2>
+      <div class="prose">{p.mission.map((t) => <p>{t}</p>)}</div>
+    </section>
+
+    <section class="box" aria-labelledby="roles-h">
+      <h2 id="roles-h">What I did</h2>
+      <ul class="list roles">{p.roles.map((r) => <li><strong>{r.title}:</strong> {r.text}</li>)}</ul>
+    </section>
+
+    <CaseStudy c={caseStudies[p.slug]} arch={p.arch} />
+
+    <nav class="box box-end" aria-label="More">
+      {p.links.length > 0 && <p class="btns">{p.links.map((l, j) => <a class={j === 0 ? 'btn btn-solid' : 'btn'} href={l.href}>{l.text}</a>)}</p>}
+      <p class="next">Next project: <a href={url(`projects/${next.slug}.html`)}>{next.name}</a></p>
+    </nav>
+  </main>
+  <SiteFoot />
+</Base>

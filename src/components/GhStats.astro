@@ -1,0 +1,19 @@
+---
+// Commits and last update for each repository, from the snapshot `npm run stats` takes.
+// Public repos link to the code, and scripts/githubStats.ts refreshes their numbers in the browser.
+import { ghDate, ghStats } from '../lib/content'
+import Ico from './Ico.astro'
+
+interface Props { repos: { repo: string; label: string }[]; cls?: string }
+const { repos, cls = 'gh' } = Astro.props
+const rows = repos.flatMap((r) => (ghStats[r.repo] ? [{ ...r, st: ghStats[r.repo]! }] : []))
+---
+{rows.length > 0 && (
+  <ul class={cls}>
+    {rows.map((r) => r.st.private ? (
+      <li><Ico name="github" /><span>{r.label && <><span class="gh-label">{r.label}:</span>{' '}</>}<span data-gh="commits">{r.st.commits}</span> commits · updated <time data-gh="updated" datetime={r.st.pushed_at}>{ghDate(r.st.pushed_at)}</time> · private repository</span></li>
+    ) : (
+      <li data-gh-repo={r.repo}><Ico name="github" /><span>{r.label && <><span class="gh-label">{r.label}:</span>{' '}</>}<a href={r.st.url!}><span data-gh="commits">{r.st.commits}</span> commits</a> · updated <time data-gh="updated" datetime={r.st.pushed_at}>{ghDate(r.st.pushed_at)}</time></span></li>
+    ))}
+  </ul>
+)}

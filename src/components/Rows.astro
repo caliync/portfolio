@@ -1,0 +1,8 @@
+---
+// A definition list of label and text rows, the layout most page sections use.
+import Cs from './Cs.astro'
+
+interface Props { rows: { label: string; text: string }[]; cls?: string; code?: boolean }
+const { rows, cls = 'rows', code = false } = Astro.props
+---
+<dl class={cls}>{rows.map((r) => <div><dt>{code ? <code><Cs text={r.label} /></code> : <Cs text={r.label} />}</dt><dd><Cs text={r.text} /></dd></div>)}</dl>

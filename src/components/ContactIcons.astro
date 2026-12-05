@@ -1,0 +1,13 @@
+---
+import { site } from '../lib/content'
+import Ico from './Ico.astro'
+
+const items = [
+  { icon: 'outlook', href: `mailto:${site.email}`, label: `Email ${site.email}` },
+  { icon: 'linkedin', href: site.linkedin, label: 'LinkedIn' },
+  { icon: 'github', href: site.github, label: 'GitHub' },
+]
+---
+<ul class="reach-icons">
+  {items.map((i) => <li><a href={i.href} aria-label={i.label} title={i.label}><Ico name={i.icon} /></a></li>)}
+</ul>
